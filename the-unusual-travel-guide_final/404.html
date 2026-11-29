@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — The Last Stop Before Nowhere | Ashbourne Central</title>
+  <meta name="description" content="HTTP 404 — You have arrived at Ashbourne Central, Platform 00. Find the missing records and claim your return route home." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/404.css" />
+</head>
+<body class="state-station">
+  <a class="skip-link" href="#main-404">Skip to station experience</a>
+
+  <!-- Atmospheric Layers -->
+  <div class="atmosphere-layers" aria-hidden="true">
+    <canvas id="rain-canvas"></canvas>
+    <div class="fog-layer fog-layer-1"></div>
+    <div class="fog-layer fog-layer-2"></div>
+    <div class="fog-layer fog-layer-3"></div>
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- Persistent Top HUD -->
+  <header class="station-hud">
+    <div class="hud-left">
+      <span class="hud-badge">HTTP 404</span>
+      <span class="hud-station">ASHBOURNE CENTRAL · PLATFORM 00 · 00:17</span>
+    </div>
+
+    <div class="hud-controls">
+      <button
+        type="button"
+        id="sound-toggle"
+        class="hud-sound-btn"
+        aria-pressed="false"
+        aria-label="Toggle atmospheric sound"
+      >
+        <span class="sound-dot" aria-hidden="true"></span>
+        <span id="sound-label">SOUND OFF</span>
+      </button>
+      <a href="/" class="hud-home-link">RETURN TO THE TRAVEL GUIDE</a>
+    </div>
+  </header>
+
+  <main id="main-404" class="experience-shell">
+    <!-- STAGE 1: ASHBOURNE CENTRAL -->
+    <section id="stage-station" class="station-scene" aria-labelledby="station-heading">
+      <div class="station-environment">
+        <!-- Wrought iron station canopy, frozen clock, rails & animated approaching train -->
+        <div class="station-backdrop" aria-hidden="true">
+          <svg viewBox="0 0 1100 420" class="station-svg" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="lampGlow" cx="50%" cy="22%" r="55%">
+                <stop offset="0%" stop-color="#f1e6d6" stop-opacity="0.28" />
+                <stop offset="55%" stop-color="#ff5c61" stop-opacity="0.06" />
+                <stop offset="100%" stop-color="#12090c" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="headlightCone" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f1e6d6" stop-opacity="0.95" />
+                <stop offset="40%" stop-color="#f1e6d6" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#f1e6d6" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="platformWet" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e1317" />
+                <stop offset="100%" stop-color="#12090c" />
+              </linearGradient>
+            </defs>
+
+            <!-- Sky darkness -->
+            <rect width="1100" height="420" fill="#12090c" />
+            <!-- Distant canopy arches & iron pillars -->
+            <path d="M0 78 Q275 18 550 78 T1100 78 L1100 0 L0 0 Z" fill="#0b0507" />
+            <g stroke="#281a1f" stroke-width="3" fill="none">
+              <line x1="120" y1="54" x2="120" y2="310" />
+              <line x1="980" y1="54" x2="980" y2="310" />
+              <path d="M120 120 Q165 76 210 72" />
+              <path d="M980 120 Q935 76 890 72" />
+            </g>
+
+            <!-- Station lanterns & flickering light pools -->
+            <g class="station-lantern-group">
+              <ellipse cx="265" cy="180" rx="230" ry="150" fill="url(#lampGlow)" class="lantern-glow" />
+              <line x1="265" y1="54" x2="265" y2="92" stroke="#3b292f" stroke-width="3" />
+              <polygon points="252,92 278,92 273,114 257,114" fill="#f1e6d6" opacity="0.86" class="lantern-bulb" />
+            </g>
+            <g class="station-lantern-group lantern-secondary">
+              <ellipse cx="835" cy="185" rx="190" ry="130" fill="url(#lampGlow)" class="lantern-glow" />
+              <line x1="835" y1="54" x2="835" y2="92" stroke="#3b292f" stroke-width="3" />
+              <polygon points="824,92 846,92 842,110 828,110" fill="#f1e6d6" opacity="0.72" class="lantern-bulb" />
+            </g>
+
+            <!-- Tracks, perspective sleepers & wet reflections vanishing into darkness -->
+            <polygon points="480,260 620,260 940,420 180,420" fill="#0a0406" />
+            <g stroke="#26181c" stroke-width="2" opacity="0.85">
+              <line x1="496" y1="272" x2="604" y2="272" />
+              <line x1="472" y1="290" x2="628" y2="290" />
+              <line x1="442" y1="312" x2="658" y2="312" />
+              <line x1="406" y1="338" x2="694" y2="338" />
+              <line x1="362" y1="368" x2="738" y2="368" />
+              <line x1="312" y1="402" x2="788" y2="402" />
+            </g>
+            <g stroke="#6c565c" stroke-width="2.4">
+              <line x1="515" y1="260" x2="295" y2="420" />
+              <line x1="585" y1="260" x2="805" y2="420" />
+            </g>
+            <!-- Wet rail specular glints -->
+            <g stroke="#f1e6d6" stroke-opacity="0.32" stroke-width="1.2" class="wet-rail-glint">
+              <line x1="465" y1="296" x2="340" y2="388" />
+              <line x1="635" y1="296" x2="760" y2="388" />
+            </g>
+            <!-- Platform slab with wet reflection sheen -->
+            <polygon points="0,290 430,290 245,420 0,420" fill="url(#platformWet)" />
+            <ellipse cx="195" cy="360" rx="140" ry="34" fill="#f1e6d6" opacity="0.045" />
+            <line x1="430" y1="290" x2="245" y2="420" stroke="#ff5c61" stroke-opacity="0.52" stroke-width="3" stroke-dasharray="10 6" />
+          </svg>
+
+          <!-- Animated Approaching Train Overlay -->
+          <div class="train-approach" id="train-approach">
+            <div class="train-trailing-car" aria-hidden="true">
+              <span class="trailing-win"></span>
+              <span class="trailing-win"></span>
+              <span class="trailing-win"></span>
+            </div>
+            <div class="train-headlights">
+              <span class="headlight-beam"></span>
+              <span class="headlight-orb"></span>
+              <span class="headlight-orb"></span>
+            </div>
+            <div class="train-body">
+              <div class="train-roof">
+                <span class="train-plate">ASHBOURNE LINE · 00:17</span>
+              </div>
+              <div class="train-windows">
+                <span class="t-win"></span>
+                <span class="t-win"></span>
+                <div class="t-door-frame" id="train-doors">
+                  <span class="t-door t-door-left"></span>
+                  <span class="t-door t-door-right"></span>
+                  <span class="t-door-interior"></span>
+                </div>
+                <span class="t-win"></span>
+                <span class="t-win"></span>
+              </div>
+              <div class="train-undercarriage" aria-hidden="true">
+                <span class="train-wheel"></span>
+                <span class="train-wheel"></span>
+                <span class="train-bogie-bar"></span>
+                <span class="train-wheel"></span>
+                <span class="train-wheel"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Station Signage & Frozen Clock -->
+        <div class="station-foreground">
+          <div class="station-header-row">
+            <div class="enamel-sign">
+              <span class="sign-name">ASHBOURNE CENTRAL</span>
+              <span class="sign-meta">PLATFORM 00</span>
+            </div>
+
+            <div class="station-clock" aria-label="Station clock frozen at 00:17">
+              <svg viewBox="0 0 90 90" class="clock-face" aria-hidden="true">
+                <circle cx="45" cy="45" r="40" fill="#170d10" stroke="#f1e6d6" stroke-width="2.5" />
+                <circle cx="45" cy="45" r="34" fill="none" stroke="#f1e6d6" stroke-opacity="0.25" stroke-width="1" />
+                <line x1="45" y1="45" x2="45" y2="21" stroke="#f1e6d6" stroke-width="2.6" stroke-linecap="round" />
+                <line x1="45" y1="45" x2="65" y2="54" stroke="#f1e6d6" stroke-width="2" stroke-linecap="round" />
+                <line x1="45" y1="45" x2="45" y2="16" stroke="#ff5c61" stroke-width="1.2" class="clock-second-hand" />
+                <circle cx="45" cy="45" r="3" fill="#ff5c61" />
+              </svg>
+              <div class="clock-readout">
+                <span class="clock-label">TIME</span>
+                <span class="clock-digits">00:17</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="station-copy-card">
+            <p class="error-code-line">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span>HTTP 404</span>
+              <span class="divider">·</span>
+              <span id="broken-url-display" class="broken-url"></span>
+            </p>
+
+            <h1 id="station-heading" class="horror-title" data-text="THE LAST STOP BEFORE NOWHERE">
+              THE LAST STOP BEFORE NOWHERE
+            </h1>
+
+            <p class="horror-warning">YOU WERE NEVER MEANT TO ARRIVE.</p>
+
+            <p class="station-desc">
+              The page you requested cannot be found. Your signal has reached a station that no longer appears on the map.
+            </p>
+
+            <div class="station-destination-box">
+              <div class="dest-board-mini">
+                <span class="dest-label">YOUR DESTINATION: HOME</span>
+                <span class="dest-sub">The only service still operating.</span>
+              </div>
+              <p class="train-status-line" id="train-status-line" aria-live="polite">
+                A train is emerging through the fog on Platform 00…
+              </p>
+            </div>
+
+            <div class="station-actions">
+              <button type="button" id="board-train-btn" class="btn-board">
+                BOARD THE LAST TRAIN
+              </button>
+              <a href="/" class="btn-escape">
+                RETURN TO THE TRAVEL GUIDE
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2+: INSIDE THE MOVING CARRIAGE -->
+    <section id="carriage-experience" class="carriage-experience" hidden aria-label="Inside the Last Train">
+      <!-- Carriage Window & Destination Header -->
+      <div class="carriage-cabin-header">
+        <div class="carriage-windows-strip" aria-hidden="true">
+          <div class="rain-window">
+            <div class="passing-night"></div>
+            <div class="window-streaks"></div>
+          </div>
+          <div class="carriage-lamp">
+            <span class="lamp-bulb"></span>
+          </div>
+          <div class="rain-window">
+            <div class="passing-night"></div>
+            <div class="window-streaks"></div>
+          </div>
+        </div>
+
+        <div class="carriage-notice-banner">
+          <p class="closed-notice">
+            THIS STATION WAS PERMANENTLY CLOSED FOLLOWING A SERIES OF UNEXPLAINED PASSENGER DISAPPEARANCES.
+          </p>
+
+          <div class="carriage-board" aria-live="polite">
+            <div class="board-cell">
+              <span class="cell-key">DESTINATION</span>
+              <span class="cell-val" id="carriage-dest-val">UNKNOWN</span>
+            </div>
+            <div class="board-cell">
+              <span class="cell-key">ROUTE</span>
+              <span class="cell-val" id="carriage-route-val">UNRECORDED</span>
+            </div>
+            <div class="board-cell">
+              <span class="cell-key">LAST DEPARTURE</span>
+              <span class="cell-val">00:17</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Stepper -->
+        <nav class="story-progress" aria-label="Investigation progress">
+          <ol class="progress-list">
+            <li class="progress-item is-active" data-step="photos">1. Records</li>
+            <li class="progress-item" data-step="luggage">2. Luggage</li>
+            <li class="progress-item" data-step="manifest">3. Manifest</li>
+            <li class="progress-item" data-step="you">4. Passenger 404</li>
+            <li class="progress-item" data-step="radio">5. Radio</li>
+            <li class="progress-item" data-step="ticket">6. Ticket Machine</li>
+          </ol>
+        </nav>
+      </div>
+
+      <!-- STAGE 3 & 6: MISSING-PERSON PHOTOGRAPHS -->
+      <section id="stage-photos" class="story-panel" aria-labelledby="photos-heading">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">STAGE 03 · CARRIAGE NOTICE BOARD</p>
+            <h2 id="photos-heading" class="editorial-heading">Missing-Person Photographs</h2>
+            <p class="panel-lead">Inspect each passenger photograph to uncover the memories left behind before the doors closed.</p>
+          </div>
+          <div class="counter-pill" id="photo-counter" aria-live="polite">PASSENGER RECORDS: 0/3</div>
+        </div>
+
+        <div class="photos-grid">
+          <!-- Photo 1: Arjun Mehta -->
+          <div class="photo-card-wrap">
+            <button
+              type="button"
+              class="photo-card"
+              data-photo="arjun"
+              aria-pressed="false"
+              aria-label="Inspect photograph of Arjun Mehta"
+            >
+              <span class="photo-face photo-front">
+                <span class="photo-frame">
+                  <svg viewBox="0 0 120 130" class="portrait-svg" aria-hidden="true">
+                    <rect width="120" height="130" fill="#1e1417" />
+                    <circle cx="60" cy="46" r="20" fill="#b8aa98" opacity="0.72" />
+                    <path d="M24 126 C26 88 94 88 96 126 Z" fill="#8b7d6d" opacity="0.72" />
+                    <path d="M39 42 Q60 20 81 42 Q78 24 60 22 Q42 24 39 42 Z" fill="#2c2024" />
+                  </svg>
+                  <span class="photo-stamp" aria-hidden="true">RECORD #01</span>
+                </span>
+                <span class="photo-caption">
+                  <strong>Arjun Mehta</strong>
+                  <span class="photo-hint">Click to turn over</span>
+                </span>
+              </span>
+              <span class="photo-face photo-back">
+                <span class="back-name">ARJUN MEHTA</span>
+                <span class="back-quote">
+                  “The train left at 00:17. I remember the station clock, but I cannot remember the place where we stopped.”
+                </span>
+                <span class="back-status">INVESTIGATED · TURN BACK</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Photo 2: Ananya Iyer -->
+          <div class="photo-card-wrap">
+            <button
+              type="button"
+              class="photo-card"
+              data-photo="ananya"
+              aria-pressed="false"
+              aria-label="Inspect photograph of Ananya Iyer"
+            >
+              <span class="photo-face photo-front">
+                <span class="photo-frame">
+                  <svg viewBox="0 0 120 130" class="portrait-svg" aria-hidden="true">
+                    <rect width="120" height="130" fill="#1e1417" />
+                    <path d="M35 56 Q35 22 60 22 Q85 22 85 56 L89 96 L31 96 Z" fill="#2c2024" />
+                    <circle cx="60" cy="48" r="18" fill="#c2b3a0" opacity="0.74" />
+                    <path d="M26 126 C28 90 92 90 94 126 Z" fill="#7d6e60" opacity="0.74" />
+                  </svg>
+                  <span class="photo-stamp" aria-hidden="true">RECORD #02</span>
+                </span>
+                <span class="photo-caption">
+                  <strong>Ananya Iyer</strong>
+                  <span class="photo-hint">Click to turn over</span>
+                </span>
+              </span>
+              <span class="photo-face photo-back">
+                <span class="back-name">ANANYA IYER</span>
+                <span class="back-quote">
+                  “The train kept moving. Every station looked unfamiliar. I began to wonder whether we were travelling away from the place we called home.”
+                </span>
+                <span class="back-status">INVESTIGATED · TURN BACK</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Photo 3: Rohan Menon -->
+          <div class="photo-card-wrap">
+            <button
+              type="button"
+              class="photo-card"
+              data-photo="rohan"
+              aria-pressed="false"
+              aria-label="Inspect photograph of Rohan Menon"
+            >
+              <span class="photo-face photo-front">
+                <span class="photo-frame">
+                  <svg viewBox="0 0 120 130" class="portrait-svg" aria-hidden="true">
+                    <rect width="120" height="130" fill="#1e1417" />
+                    <circle cx="60" cy="47" r="19" fill="#b3a492" opacity="0.72" />
+                    <rect x="44" y="42" width="13" height="9" rx="2" fill="none" stroke="#1e1417" stroke-width="1.6" />
+                    <rect x="63" y="42" width="13" height="9" rx="2" fill="none" stroke="#1e1417" stroke-width="1.6" />
+                    <line x1="57" y1="46" x2="63" y2="46" stroke="#1e1417" stroke-width="1.4" />
+                    <path d="M25 126 C27 89 93 89 95 126 Z" fill="#6f6256" opacity="0.75" />
+                  </svg>
+                  <span class="photo-stamp" aria-hidden="true">RECORD #03</span>
+                </span>
+                <span class="photo-caption">
+                  <strong>Rohan Menon</strong>
+                  <span class="photo-hint">Click to turn over</span>
+                </span>
+              </span>
+              <span class="photo-face photo-back">
+                <span class="back-name">ROHAN MENON</span>
+                <span class="back-quote">
+                  “I heard the final announcement, but the destination was never spoken. Only the sound of a door closing remained.”
+                </span>
+                <span class="back-status">INVESTIGATED · TURN BACK</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Photo 4: YOU (Locked until Stage 5 Manifest complete) -->
+          <div class="photo-card-wrap" id="you-photo-wrap">
+            <button
+              type="button"
+              class="photo-card is-locked"
+              id="photo-you-btn"
+              data-photo="you"
+              disabled
+              aria-pressed="false"
+              aria-label="Photograph of YOU — locked until manifest records are restored"
+            >
+              <span class="photo-face photo-front">
+                <span class="photo-frame photo-frame-you">
+                  <svg viewBox="0 0 120 130" class="portrait-svg" aria-hidden="true">
+                    <rect width="120" height="130" fill="#150b0e" />
+                    <circle cx="60" cy="46" r="19" fill="#f1e6d6" opacity="0.32" />
+                    <path d="M26 126 C28 89 92 89 94 126 Z" fill="#f1e6d6" opacity="0.28" />
+                  </svg>
+                  <span class="photo-stamp photo-stamp-red">PASSENGER 404</span>
+                  <span class="you-lock-overlay" id="you-lock-overlay">SEALED RECORD</span>
+                </span>
+                <span class="photo-caption">
+                  <strong>YOU</strong>
+                  <span class="you-dossier">
+                    <span>PASSENGER 404 · IDENTITY: YOU</span>
+                    <span>STATUS: MISSING</span>
+                    <span>LAST DEPARTURE: 00:17 · DESTINATION: UNKNOWN</span>
+                  </span>
+                  <span class="you-warning" id="you-warning" hidden>
+                    YOU SAW SOMETHING YOU WERE NEVER MEANT TO SEE.
+                  </span>
+                </span>
+              </span>
+              <span class="photo-face photo-back">
+                <span class="back-name">PASSENGER 404 · YOU</span>
+                <span class="back-quote back-quote-you">
+                  You have found the records of those who disappeared.<br />
+                  The route has been recovered.<br />
+                  The final transmission is still waiting.<br />
+                  Find the signal. Claim your way home.
+                </span>
+                <span class="back-status">SIGNAL UNLOCKED · TURN BACK</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: ABANDONED LUGGAGE -->
+      <section id="stage-luggage" class="story-panel is-locked-panel" hidden aria-labelledby="luggage-heading">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">STAGE 04 · OVERHEAD LUGGAGE RACK</p>
+            <h2 id="luggage-heading" class="editorial-heading">Abandoned Luggage</h2>
+            <p class="panel-lead">Open each passenger’s suitcase to examine what they carried aboard and claim its brass baggage tag.</p>
+          </div>
+          <div class="counter-group" aria-live="polite">
+            <span class="counter-pill" id="luggage-counter">LUGGAGE INVESTIGATED: 0/3</span>
+            <span class="counter-pill" id="tags-counter">BAGGAGE TAGS: 0/3</span>
+          </div>
+        </div>
+
+        <div class="luggage-rack">
+          <!-- Arjun's Suitcase -->
+          <article class="suitcase-unit" data-suitcase="arjun">
+            <button type="button" class="suitcase-lid-btn" aria-expanded="false" aria-controls="suitcase-body-arjun">
+              <span class="suitcase-handle" aria-hidden="true"></span>
+              <span class="suitcase-title">ARJUN'S SUITCASE</span>
+              <span class="suitcase-clasp">OPEN SUITCASE</span>
+            </button>
+            <div id="suitcase-body-arjun" class="suitcase-interior" hidden>
+              <div class="evidence-ticket">
+                <p class="ticket-header">ASHBOURNE CENTRAL</p>
+                <p class="ticket-row">DEPARTURE PLATFORM: <strong>17</strong></p>
+                <p class="ticket-row">
+                  DESTINATION: <strong>UNKNOWN</strong>
+                </p>
+                <p class="ticket-row">TIME: <strong>00:17</strong></p>
+              </div>
+              <p class="evidence-note">
+                Arjun departed from Platform 17. His destination was removed from the ticket.
+              </p>
+              <button type="button" class="tag-collect-btn" data-collect-tag="clock">
+                <span class="tag-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <span>COLLECT BAGGAGE TAG: CLOCK</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Ananya's Suitcase -->
+          <article class="suitcase-unit" data-suitcase="ananya">
+            <button type="button" class="suitcase-lid-btn" aria-expanded="false" aria-controls="suitcase-body-ananya">
+              <span class="suitcase-handle" aria-hidden="true"></span>
+              <span class="suitcase-title">ANANYA'S SUITCASE</span>
+              <span class="suitcase-clasp">OPEN SUITCASE</span>
+            </button>
+            <div id="suitcase-body-ananya" class="suitcase-interior" hidden>
+              <blockquote class="evidence-letter">
+                <p>To whoever finds this,</p>
+                <p>The train keeps moving, but the stations are not getting closer.</p>
+                <p>I think we are travelling away from where we started.</p>
+                <p>I passed <span class="circled-platform">Platform 04</span>. There was no train, no station name, only a door marked HOME.</p>
+                <p>I don't think this journey was meant to bring us back.</p>
+                <footer>— Ananya</footer>
+              </blockquote>
+              <p class="evidence-note">
+                Ananya's last recorded platform was 04. Her letter suggests that the train was taking passengers farther away from HOME.
+              </p>
+              <button type="button" class="tag-collect-btn" data-collect-tag="door">
+                <span class="tag-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><rect x="6" y="3" width="12" height="18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/></svg>
+                </span>
+                <span>COLLECT BAGGAGE TAG: DOOR</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Rohan's Suitcase -->
+          <article class="suitcase-unit" data-suitcase="rohan">
+            <button type="button" class="suitcase-lid-btn" aria-expanded="false" aria-controls="suitcase-body-rohan">
+              <span class="suitcase-handle" aria-hidden="true"></span>
+              <span class="suitcase-title">ROHAN'S SUITCASE</span>
+              <span class="suitcase-clasp">OPEN SUITCASE</span>
+            </button>
+            <div id="suitcase-body-rohan" class="suitcase-interior" hidden>
+              <div class="evidence-map">
+                <svg viewBox="0 0 280 120" class="map-svg" role="img" aria-label="Old railway map marking Platform 01 as Last Recorded Stop">
+                  <rect width="280" height="120" fill="#e7dcc8" rx="4" />
+                  <path d="M22 86 Q95 72 150 48 T242 36" fill="none" stroke="#4d3b32" stroke-width="2.5" stroke-dasharray="6 4" />
+                  <circle cx="52" cy="80" r="4" fill="#4d3b32" />
+                  <circle cx="144" cy="50" r="4" fill="#4d3b32" />
+                  <circle cx="232" cy="37" r="7" fill="none" stroke="#b3343a" stroke-width="2.5" />
+                  <circle cx="232" cy="37" r="2.8" fill="#b3343a" />
+                  <text x="148" y="24" fill="#8d242a" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700">PLATFORM 01</text>
+                  <text x="134" y="102" fill="#3a2c25" font-family="Cormorant Garamond, serif" font-size="13" font-style="italic" font-weight="700">“LAST RECORDED STOP”</text>
+                </svg>
+              </div>
+              <p class="evidence-note">
+                Rohan's map marks Platform 01 as the last recorded stop. The route shown on this map no longer appears in official railway records.
+              </p>
+              <button type="button" class="tag-collect-btn" data-collect-tag="compass">
+                <span class="tag-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="12,6 14.5,12 12,18 9.5,12" fill="currentColor"/></svg>
+                </span>
+                <span>COLLECT BAGGAGE TAG: COMPASS</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- STAGE 5: DESTINATION BOARD AND MANIFEST -->
+      <section id="stage-manifest" class="story-panel" hidden aria-labelledby="manifest-heading">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">STAGE 05 · CARRIAGE BULKHEAD</p>
+            <h2 id="manifest-heading" class="editorial-heading">Destination Board &amp; Passenger Manifest</h2>
+            <p class="panel-lead">Insert the three brass baggage tags into the matching compartment locks to unseal the manifest.</p>
+          </div>
+        </div>
+
+        <!-- Mechanical Destination Board -->
+        <div class="dest-board-panel" id="manifest-dest-board" aria-live="polite">
+          <div class="dest-board-initial" id="board-initial-rows">
+            <p class="board-row"><span>PLATFORM 17</span><span class="status-warn">CLOSED</span></p>
+            <p class="board-row"><span>PLATFORM 04</span><span class="status-muted">UNKNOWN</span></p>
+            <p class="board-row"><span>PLATFORM 01</span><span class="status-muted">NO RECORD</span></p>
+            <p class="board-row"><span>HOME</span><span class="status-warn">NOT FOUND</span></p>
+          </div>
+
+          <div class="dest-board-verified" id="board-verified-rows" hidden>
+            <p class="board-row is-verified"><span>FIRST DEPARTURE — ARJUN MEHTA</span><strong>PLATFORM 17</strong></p>
+            <p class="board-row is-verified"><span>NEXT RECORDED STOP — ANANYA IYER</span><strong>PLATFORM 04</strong></p>
+            <p class="board-row is-verified"><span>FINAL RECORDED STOP — ROHAN MENON</span><strong>PLATFORM 01</strong></p>
+            <div class="verified-route-callout">
+              <p class="verified-order-banner">ROUTE ORDER VERIFIED: 17 → 04 → 01</p>
+              <p class="verified-support">
+                These records establish the route from its first departure to its last recorded stop. Enter the platforms in this exact order to request a return ticket.
+              </p>
+              <p class="verified-subnote">
+                All recorded journeys began at HOME. None were recorded returning.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Locked Compartment: Missing Passenger Manifest -->
+        <div class="manifest-compartment">
+          <div class="compartment-header">
+            <h3>MISSING PASSENGER MANIFEST</h3>
+            <span class="compartment-lock-status" id="manifest-lock-status">LOCKED — 0/3 TAGS INSERTED</span>
+          </div>
+
+          <div class="tag-puzzle" id="tag-puzzle">
+            <div class="collected-tags-tray" aria-label="Collected baggage tags">
+              <span class="tray-label">YOUR BAGGAGE TAGS (select or drag onto matching slot):</span>
+              <div class="tray-buttons">
+                <button type="button" class="tray-tag-btn" draggable="true" data-tag="clock">CLOCK TAG</button>
+                <button type="button" class="tray-tag-btn" draggable="true" data-tag="door">DOOR TAG</button>
+                <button type="button" class="tray-tag-btn" draggable="true" data-tag="compass">COMPASS TAG</button>
+              </div>
+            </div>
+
+            <div class="tag-slots-row">
+              <button type="button" class="symbol-slot" data-slot="clock" aria-label="Place Clock baggage tag in Clock slot">
+                <span class="slot-icon" aria-hidden="true">◷</span>
+                <span class="slot-title">CLOCK SLOT</span>
+                <span class="slot-state">EMPTY</span>
+              </button>
+              <button type="button" class="symbol-slot" data-slot="door" aria-label="Place Door baggage tag in Door slot">
+                <span class="slot-icon" aria-hidden="true">▯</span>
+                <span class="slot-title">DOOR SLOT</span>
+                <span class="slot-state">EMPTY</span>
+              </button>
+              <button type="button" class="symbol-slot" data-slot="compass" aria-label="Place Compass baggage tag in Compass slot">
+                <span class="slot-icon" aria-hidden="true">❖</span>
+                <span class="slot-title">COMPASS SLOT</span>
+                <span class="slot-state">EMPTY</span>
+              </button>
+            </div>
+            <p class="inline-feedback" id="slot-feedback" aria-live="polite"></p>
+          </div>
+
+          <!-- Passenger Matching Activity (opens once 3/3 tags inserted) -->
+          <div class="manifest-matching" id="manifest-matching" hidden>
+            <p class="matching-instructions">
+              Assign each missing passenger to the platform recorded in their luggage:
+            </p>
+            <div class="matching-grid">
+              <label class="match-row">
+                <span class="match-name">Arjun Mehta</span>
+                <select id="match-arjun" class="match-select" aria-label="Platform for Arjun Mehta">
+                  <option value="">Select platform…</option>
+                  <option value="17">Platform 17</option>
+                  <option value="04">Platform 04</option>
+                  <option value="01">Platform 01</option>
+                </select>
+              </label>
+
+              <label class="match-row">
+                <span class="match-name">Ananya Iyer</span>
+                <select id="match-ananya" class="match-select" aria-label="Platform for Ananya Iyer">
+                  <option value="">Select platform…</option>
+                  <option value="17">Platform 17</option>
+                  <option value="04">Platform 04</option>
+                  <option value="01">Platform 01</option>
+                </select>
+              </label>
+
+              <label class="match-row">
+                <span class="match-name">Rohan Menon</span>
+                <select id="match-rohan" class="match-select" aria-label="Platform for Rohan Menon">
+                  <option value="">Select platform…</option>
+                  <option value="17">Platform 17</option>
+                  <option value="04">Platform 04</option>
+                  <option value="01">Platform 01</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="matching-actions">
+              <button type="button" id="verify-manifest-btn" class="btn-action">VERIFY PASSENGER MANIFEST</button>
+              <p class="inline-feedback" id="manifest-feedback" aria-live="polite"></p>
+              <div class="manifest-next-stage" id="manifest-next-stage" hidden>
+                <span class="next-stage-cue">NEXT STAGE UNLOCKED: PASSENGER 404</span>
+                <button type="button" id="go-to-you-btn" class="btn-next-stage">INSPECT PASSENGER 404 RECORD →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 7: THE LAST RADIO TRANSMISSION -->
+      <section id="stage-radio" class="story-panel" hidden aria-labelledby="radio-heading">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">STAGE 07 · CONDUCTOR DESK RECEIVER</p>
+            <h2 id="radio-heading" class="editorial-heading">The Last Radio Transmission</h2>
+            <p class="panel-lead">
+              Sweep the receiver across the marked platform frequencies (<strong>01.0</strong>, <strong>04.0</strong>, and <strong>17.0 MHz</strong>) to recover all three signal fragments.
+            </p>
+          </div>
+          <div class="counter-pill" id="radio-counter" aria-live="polite">SIGNAL FRAGMENTS: 0/3</div>
+        </div>
+
+        <div class="radio-chassis">
+          <div class="radio-top-bar">
+            <div>
+              <span class="radio-model">LAST TRANSMISSION RECEIVER</span>
+              <div class="radio-readouts">
+                <span>FREQUENCY: <strong id="radio-freq-display">UNKNOWN</strong></span>
+                <span>SIGNAL: <strong id="radio-signal-status">LOST</strong></span>
+              </div>
+            </div>
+            <div class="radio-speaker" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Frequency Scale & Moving Needle -->
+          <div class="frequency-band">
+            <div class="band-markers">
+              <button type="button" class="band-marker" data-jump-freq="1.0" title="Tune to 01.0 MHz (Platform 01)">
+                <span class="marker-notch"></span>
+                <span>01.0 · P-01</span>
+              </button>
+              <button type="button" class="band-marker" data-jump-freq="4.0" title="Tune to 04.0 MHz (Platform 04)">
+                <span class="marker-notch"></span>
+                <span>04.0 · P-04</span>
+              </button>
+              <button type="button" class="band-marker" data-jump-freq="17.0" title="Tune to 17.0 MHz (Platform 17)">
+                <span class="marker-notch"></span>
+                <span>17.0 · P-17</span>
+              </button>
+            </div>
+            <div class="scale-track" id="scale-track">
+              <div class="scale-ticks" aria-hidden="true"></div>
+              <div class="tuning-needle" id="tuning-needle" style="left: 50%"></div>
+            </div>
+            <div class="scale-labels" aria-hidden="true">
+              <span>00.0 MHz</span>
+              <span>05.0</span>
+              <span>10.0</span>
+              <span>15.0</span>
+              <span>20.0 MHz</span>
+            </div>
+          </div>
+
+          <!-- Meters & Physical Dial Controls -->
+          <div class="radio-controls-row">
+            <div class="dial-assembly">
+              <div
+                class="rotary-dial"
+                id="rotary-dial"
+                role="slider"
+                tabindex="0"
+                aria-label="Radio tuning dial in megahertz"
+                aria-valuemin="0"
+                aria-valuemax="20"
+                aria-valuenow="10"
+              >
+                <span class="dial-pointer" id="dial-pointer"></span>
+                <span class="dial-cap">TUNE</span>
+              </div>
+              <div class="dial-fine-controls">
+                <button type="button" class="tune-step-btn" id="tune-down" aria-label="Decrease frequency by 0.5 MHz">− 0.5</button>
+                <input
+                  type="range"
+                  id="radio-slider"
+                  class="radio-slider"
+                  min="0"
+                  max="20"
+                  step="0.1"
+                  value="10.0"
+                  aria-label="Frequency fine tuning slider"
+                />
+                <button type="button" class="tune-step-btn" id="tune-up" aria-label="Increase frequency by 0.5 MHz">+ 0.5</button>
+              </div>
+            </div>
+
+            <div class="meters-panel">
+              <div class="meter-block">
+                <span class="meter-label">SIGNAL STRENGTH</span>
+                <div class="signal-bars" id="signal-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="meter-block">
+                <span class="meter-label">CARRIER STATIC</span>
+                <div class="static-meter">
+                  <div class="static-fill" id="static-fill" style="width: 90%"></div>
+                </div>
+              </div>
+              <p class="radio-live-hint" id="radio-live-hint" aria-live="polite">
+                Sweep toward the marked notches (01.0, 04.0, 17.0 MHz) to isolate surviving fragments.
+              </p>
+            </div>
+          </div>
+
+          <!-- Recovered Fragments Display -->
+          <div class="fragments-log">
+            <div class="fragment-card" id="frag-17">
+              <span class="frag-freq">17.0 MHz</span>
+              <p class="frag-text">[STATIC — SIGNAL NOT RECOVERED]</p>
+            </div>
+            <div class="fragment-card" id="frag-04">
+              <span class="frag-freq">04.0 MHz</span>
+              <p class="frag-text">[STATIC — SIGNAL NOT RECOVERED]</p>
+            </div>
+            <div class="fragment-card" id="frag-01">
+              <span class="frag-freq">01.0 MHz</span>
+              <p class="frag-text">[STATIC — SIGNAL NOT RECOVERED]</p>
+            </div>
+          </div>
+
+          <div class="final-transmission-box" id="final-transmission-box" hidden aria-live="polite">
+            <p class="transmission-title">THE LAST TRANSMISSION</p>
+            <p class="transmission-body">
+              THIS IS THE LAST TRANSMISSION FROM ASHBOURNE CENTRAL.<br /><br />
+              IF YOU CAN HEAR THIS, YOU HAVE FOUND THE ROUTE.<br />
+              THE WAY HOME IS STILL OPEN.<br />
+              THE PLATFORM RECORDS ARE COMPLETE.<br />
+              ENTER THE RECOVERED ROUTE. CLAIM YOUR RETURN.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 8 & 9: CONDUCTOR'S COMPARTMENT & SIX-SLOT TICKET MACHINE -->
+      <section id="stage-conductor" class="story-panel" hidden aria-labelledby="conductor-heading">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">STAGE 08 &amp; 09 · CONDUCTOR'S COMPARTMENT</p>
+            <h2 id="conductor-heading" class="editorial-heading">Mechanical Ticket Machine</h2>
+          </div>
+        </div>
+
+        <div class="compartment-doors" id="compartment-doors">
+          <div class="comp-ledger">
+            <p class="ledger-heading">ROUTE LEDGER · ASHBOURNE CENTRAL</p>
+            <p class="ledger-copy">
+              The route has been verified. Enter the three recorded platform numbers in their correct chronological order. The machine will issue a ticket only for a recognised return route.
+            </p>
+          </div>
+
+          <div class="ticket-machine">
+            <div class="machine-top">
+              <div class="machine-lamp-wrap">
+                <span class="machine-lamp" id="machine-lamp" aria-hidden="true"></span>
+                <span id="machine-lamp-text">AWAITING CODE</span>
+              </div>
+              <div class="machine-dest-drum">
+                <span class="drum-label">DESTINATION</span>
+                <strong id="machine-dest-text">UNKNOWN</strong>
+              </div>
+            </div>
+
+            <!-- Exactly Six Visible Digit Slots -->
+            <div class="six-slots-row" role="group" aria-label="Six-digit route code display">
+              <span class="digit-slot" data-slot-index="0" aria-label="Digit 1"></span>
+              <span class="digit-slot" data-slot-index="1" aria-label="Digit 2"></span>
+              <span class="digit-slot" data-slot-index="2" aria-label="Digit 3"></span>
+              <span class="digit-slot" data-slot-index="3" aria-label="Digit 4"></span>
+              <span class="digit-slot" data-slot-index="4" aria-label="Digit 5"></span>
+              <span class="digit-slot" data-slot-index="5" aria-label="Digit 6"></span>
+            </div>
+
+            <p class="machine-feedback" id="machine-feedback" aria-live="polite"></p>
+
+            <div class="machine-controls-grid">
+              <div class="keypad-grid" role="group" aria-label="Ticket machine numeric keypad">
+                <button type="button" class="key-btn" data-digit="1">1</button>
+                <button type="button" class="key-btn" data-digit="2">2</button>
+                <button type="button" class="key-btn" data-digit="3">3</button>
+                <button type="button" class="key-btn" data-digit="4">4</button>
+                <button type="button" class="key-btn" data-digit="5">5</button>
+                <button type="button" class="key-btn" data-digit="6">6</button>
+                <button type="button" class="key-btn" data-digit="7">7</button>
+                <button type="button" class="key-btn" data-digit="8">8</button>
+                <button type="button" class="key-btn" data-digit="9">9</button>
+                <button type="button" class="key-btn key-fn" id="key-clear">CLEAR</button>
+                <button type="button" class="key-btn" data-digit="0">0</button>
+                <button type="button" class="key-btn key-fn" id="key-backspace" aria-label="Backspace">⌫</button>
+              </div>
+
+              <div class="lever-column">
+                <button type="button" class="lever-btn" id="issue-ticket-btn">
+                  <span class="lever-arm" id="lever-arm" aria-hidden="true">
+                    <span class="lever-knob"></span>
+                  </span>
+                  <span class="lever-text">ISSUE TICKET</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="printer-slot-area">
+              <div class="printer-mouth" id="printer-mouth">
+                <span class="printer-label" id="printer-label">PRINTER IDLE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 10: RETURN TICKET -->
+      <section id="stage-ticket" class="story-panel ticket-stage" hidden aria-labelledby="ticket-heading">
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">STAGE 10 · ISSUED RETURN PASS</p>
+            <h2 id="ticket-heading" class="editorial-heading">Your Return Ticket</h2>
+            <p class="panel-lead">Turn the printed ticket over to claim your route home.</p>
+          </div>
+        </div>
+
+        <div class="ticket-flip-wrap">
+          <button
+            type="button"
+            class="return-ticket"
+            id="return-ticket-btn"
+            aria-pressed="false"
+            aria-label="Flip return ticket"
+          >
+            <span class="ticket-face ticket-front">
+              <span class="ticket-perforation" aria-hidden="true"></span>
+              <span class="ticket-main-head">ASHBOURNE CENTRAL</span>
+              <span class="ticket-sub-head">RETURN TICKET</span>
+              <span class="ticket-details-grid">
+                <span><strong>PASSENGER:</strong> YOU</span>
+                <span><strong>FROM:</strong> UNKNOWN</span>
+                <span><strong>TO:</strong> HOME</span>
+                <span><strong>ROUTE:</strong> 17 – 04 – 01</span>
+                <span><strong>DEPARTURE:</strong> 00:17</span>
+                <span><strong>VALID FOR:</strong> ONE RETURN</span>
+              </span>
+              <span class="ticket-flip-hint">Click to turn ticket over →</span>
+            </span>
+
+            <span class="ticket-face ticket-back">
+              <span class="ticket-perforation" aria-hidden="true"></span>
+              <span class="ticket-back-quote">
+                “You were never missing. You had simply boarded the wrong train.”
+              </span>
+              <span class="ticket-back-dest">YOUR DESTINATION: HOME</span>
+              <span class="ticket-back-note">Select below to depart Ashbourne Central</span>
+            </span>
+          </button>
+
+          <div class="final-home-cta" id="final-home-cta" hidden>
+            <a href="/" class="ticket-home-link">RETURN TO THE REAL WORLD →</a>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/js/sound.js" defer></script>
+  <script src="/js/404.js" defer></script>
+</body>
+</html>
